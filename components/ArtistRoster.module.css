@@ -1,0 +1,116 @@
+.list {
+  border-top: var(--rule-width) solid var(--line-soft);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 20px 8px;
+  border-bottom: var(--rule-width) solid var(--line);
+  transition:
+    background-color 0.15s ease,
+    padding 0.15s ease;
+}
+.row:hover {
+  background: var(--surface-3);
+  padding-left: 14px;
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--subtle);
+  flex: none;
+  transition: color 0.15s ease;
+}
+.row:hover .num {
+  color: var(--accent);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 220px;
+  flex: 1;
+}
+.name {
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  transition: color 0.15s ease;
+}
+.row:hover .name {
+  color: var(--accent);
+}
+.discipline {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.place {
+  color: var(--subtle);
+}
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.signature {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+}
+.dotLime {
+  background: var(--accent);
+  color: var(--accent);
+}
+.dotCyan {
+  background: var(--accent-2);
+  color: var(--accent-2-fg);
+}
+.residency {
+  font-size: 8px;
+  color: var(--text);
+  background: var(--surface);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--subtle);
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.row:hover .arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+@media (min-width: 640px) {
+  .row {
+    flex-wrap: nowrap;
+    padding-block: 24px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .signature {
+    display: inline-flex;
+  }
+  .side {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,229 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  background: var(--surface-2);
+  border: var(--rule-width) solid var(--line);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.card:hover {
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.artWrap {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border: var(--rule-width) solid var(--line);
+  margin-bottom: 12px;
+}
+.artLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--img-filter);
+  transition:
+    transform 0.55s ease,
+    filter 0.45s ease;
+}
+.card:hover .art {
+  transform: scale(1.04);
+  filter: var(--img-filter-hover);
+}
+.scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    color-mix(in srgb, var(--shadow-ink) 20%, transparent) 4px
+  );
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+}
+.hudTL,
+.hudBR {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.8;
+}
+.hudTL {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+.hudBR {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1px 1px 0;
+}
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 3px 6px;
+  background: var(--bg-deep);
+  border: var(--rule-width) solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.07em;
+  color: var(--accent-2-fg);
+  white-space: nowrap;
+}
+.badgeLime {
+  color: var(--accent-2-fg);
+  border-color: color-mix(in srgb, var(--accent-2) 35%, transparent);
+}
+.featuredTag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 3px 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.playOverlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.card:hover .playOverlay,
+.playOverlay:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.genre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.metaRight {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  color: var(--muted);
+}
+.metaRight span + span {
+  padding-left: 8px;
+  border-left: var(--rule-width) solid var(--line);
+}
+.title {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+.title a {
+  transition: color 0.15s ease;
+}
+.title a:hover {
+  color: var(--accent);
+}
+.artist {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: var(--rule-width) solid var(--line);
+}
+.price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.textAction,
+.addAction {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  padding: 2px 0;
+}
+.textAction:hover,
+.addAction:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.addAction {
+  color: var(--muted);
+}
+.addAction:hover {
+  color: var(--accent-2-fg);
+}
+
+@media (pointer: coarse) {
+  .textAction,
+  .addAction {
+    padding: 10px 2px;
+  }
+}

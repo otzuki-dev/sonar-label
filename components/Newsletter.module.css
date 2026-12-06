@@ -1,0 +1,78 @@
+.section {
+  padding-block: clamp(44px, 5vw, 72px);
+}
+.panel {
+  border: var(--rule-width) solid var(--line-soft);
+  background: var(--surface);
+}
+.hazard {
+  height: 7px;
+  opacity: 0.8;
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(20px, 3.2vw, 36px);
+}
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.title {
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
+  text-transform: uppercase;
+}
+.copy {
+  max-width: 58ch;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  color: var(--subtle);
+}
+.formCol {
+  flex: 1;
+  min-width: 0;
+}
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.form :global(.field) {
+  flex: 1 1 230px;
+}
+.form :global(.field) input {
+  padding-block: 10px;
+}
+.form :global(.formNote) {
+  flex-basis: 100%;
+}
+.successActions {
+  margin-top: 12px;
+}
+
+@media (min-width: 880px) {
+  .inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .copyCol {
+    max-width: 480px;
+  }
+}

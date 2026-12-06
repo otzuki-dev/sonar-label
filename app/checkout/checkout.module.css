@@ -1,0 +1,23 @@
+.accent {
+  color: var(--subtle);
+  font-weight: 500;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 13px;
+  border: var(--rule-width) solid var(--line-soft);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.sim {
+  margin-top: 3px;
+  padding-top: 4px;
+  border-top: var(--rule-width) solid var(--line);
+  color: var(--danger);
+}

@@ -1,0 +1,133 @@
+.headMeta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: 0.07em;
+  color: var(--subtle);
+  text-align: left;
+}
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  margin-top: 4px;
+  border-bottom: var(--rule-width) solid transparent;
+}
+.headLink:hover {
+  border-bottom-color: var(--accent);
+}
+
+.rowFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.09em;
+  color: var(--subtle);
+}
+
+.manifesto {
+  position: relative;
+  overflow: hidden;
+}
+.manifestoGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 20% 30%, var(--mask-ink), transparent 70%);
+}
+.manifestoInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.manifestoHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.manifestoMeta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.manifestoMeta::before {
+  content: "·";
+  margin-right: 12px;
+  color: var(--subtle);
+}
+
+.quote {
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.quoteAccent {
+  color: var(--accent);
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: var(--rule-width) solid var(--line-soft);
+  margin-top: 10px;
+}
+.process {
+  position: relative;
+  padding: 20px 0;
+  border-bottom: var(--rule-width) solid var(--line);
+}
+.processNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.process:nth-child(2) .processNum {
+  color: var(--accent-2-fg);
+}
+.process:nth-child(3) .processNum {
+  color: var(--text-strong);
+}
+.processCopy {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+@media (min-width: 720px) {
+  .processGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    border-bottom: 0;
+  }
+  .process {
+    padding: 22px 0 0;
+    border-bottom: 0;
+  }
+  .quote {
+    max-width: 18ch;
+  }
+}

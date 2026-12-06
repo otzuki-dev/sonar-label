@@ -1,0 +1,65 @@
+.accent {
+  color: var(--subtle);
+  font-weight: 500;
+}
+.metaBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: var(--rule-width) solid var(--line-soft);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  color: var(--subtle);
+  line-height: 1.6;
+}
+.metaLive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.metaCyan {
+  color: var(--accent-2-fg);
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+}
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.bottomTitle {
+  margin-top: 6px;
+}
+.bottomCopy {
+  max-width: 56ch;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.bottomActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-start;
+}
+@media (min-width: 900px) {
+  .bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .bottomActions {
+    align-self: auto;
+  }
+}

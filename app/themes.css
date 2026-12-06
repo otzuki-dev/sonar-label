@@ -1,0 +1,151 @@
+/* ============================================================
+   SONAR — the ONLY place colours, type and texture are defined.
+   Two full skins: acid / phosphor.
+   Components consume semantic tokens only.
+   ============================================================ */
+
+:root {
+  --wrap: 1560px;
+  --gutter: clamp(20px, 3.33vw, 48px);
+  /* alpha-only mask stops — never painted, only used by mask-image */
+  --mask-ink: #000;
+  --shadow-ink: #05050a;
+
+  /* switcher swatches: the accent of each skin, readable from any skin */
+  --swatch-acid: #ccf228;
+  --swatch-phosphor: #ffaa00;
+}
+
+/* ---------- 1. ACID — acid-lime brutalism (default) ---------- */
+:root,
+[data-theme="acid"] {
+  color-scheme: dark;
+
+  --bg: #131317;
+  --bg-deep: #0e0e12;
+  --surface: #1b1b20;
+  --surface-2: #1f1f24;
+  --surface-3: #2a292e;
+
+  --line: #353439;
+  --line-soft: #454934;
+
+  --text: #e4e1e8;
+  --text-strong: #ffffff;
+  --muted: #c5c9ad;
+  --subtle: #8f937a;
+
+  --accent: #ccf228;
+  --accent-dim: #b1d500;
+  --accent-2: #00eefc;
+  --accent-2-dim: #00dbe9;
+  --accent-2-fg: #00eefc;
+  --on-accent: #171e00;
+  --on-accent-2: #002022;
+
+  --danger: #ffb4ab;
+  --warn: #ffb59e;
+  --focus: #00eefc;
+
+  --radius: 2px;
+  --rule-width: 1px;
+
+  --font-display: var(--font-syne), "Syne", "Space Grotesk", sans-serif;
+  --font-body: var(--font-grotesk), "Space Grotesk", "Helvetica Neue", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --texture-scan: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.22) 3px
+  );
+  --texture-opacity: 0;
+  --text-glow: none;
+
+  --shadow-glow: 0 0 18px rgba(204, 242, 40, 0.22);
+  --shadow-hard: 14px 14px 0 rgba(0, 0, 0, 0.55);
+  --shadow-panel: none;
+
+  --img-filter: contrast(1.06) saturate(0.92);
+  --img-filter-hover: contrast(1.1) saturate(1);
+  --img-filter-dim: grayscale(0.4) contrast(1.05);
+
+  --art-veil: linear-gradient(
+    to top,
+    rgba(11, 11, 14, 0.92) 0%,
+    rgba(11, 11, 14, 0.25) 30%,
+    transparent 58%
+  );
+  --backdrop: color-mix(in srgb, var(--shadow-ink) 82%, transparent);
+
+  --selection-bg: #ccf228;
+  --selection-text: #131317;
+}
+
+/* ---------- 2. PHOSPHOR — mainframe CRT terminal ---------- */
+[data-theme="phosphor"] {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --bg-deep: #050505;
+  --surface: #101010;
+  --surface-2: #161616;
+  --surface-3: #1c1a14;
+
+  --line: #3a2f12;
+  --line-soft: #4d3f18;
+
+  --text: #ffbf24;
+  --text-strong: #ffd066;
+  --muted: #a3801f;
+  --subtle: #b8912a;
+
+  --accent: #ffaa00;
+  --accent-dim: #e09400;
+  --accent-2: #ffd066;
+  --accent-2-dim: #f5c14d;
+  --accent-2-fg: #ffd066;
+  --on-accent: #0a0a0a;
+  --on-accent-2: #0a0a0a;
+
+  --danger: #ff7a66;
+  --warn: #ffd066;
+  --focus: #ffd066;
+
+  --radius: 0;
+  --rule-width: 1px;
+
+  --font-display: var(--font-vt323), "VT323", "Courier Prime", monospace;
+  --font-body: var(--font-courier), "Courier Prime", "Space Mono", monospace;
+  --font-mono: var(--font-spacemono), "Space Mono", ui-monospace, monospace;
+
+  --texture-scan: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    color-mix(in srgb, var(--shadow-ink) 62%, transparent) 3px
+  );
+  --texture-opacity: 0.55;
+  --text-glow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+
+  --shadow-glow: 0 0 16px color-mix(in srgb, var(--accent) 35%, transparent);
+  --shadow-hard: 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent);
+  --shadow-panel: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent) 12%, transparent);
+
+  --img-filter: grayscale(1) contrast(1.05);
+  --img-filter-hover: grayscale(0.4) contrast(1.05);
+  --img-filter-dim: grayscale(1) contrast(1.02);
+
+  --art-veil: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shadow-ink) 94%, transparent) 0%,
+    color-mix(in srgb, var(--shadow-ink) 34%, transparent) 32%,
+    transparent 62%
+  );
+  --backdrop: color-mix(in srgb, var(--bg-deep) 86%, transparent);
+
+  --selection-bg: #ffaa00;
+  --selection-text: #0a0a0a;
+}

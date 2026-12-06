@@ -1,0 +1,94 @@
+.bar {
+  overflow: hidden;
+  border-bottom: var(--rule-width) solid color-mix(in srgb, var(--line-soft) 55%, transparent);
+  background: var(--surface);
+  padding-block: 8px;
+}
+
+.track {
+  display: block;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.group {
+  display: inline;
+}
+
+.item {
+  display: inline;
+  margin-right: 40px;
+}
+
+.item :global(.dot) {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.live {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cyan {
+  color: var(--accent-2-fg);
+}
+
+.warn {
+  color: var(--danger);
+}
+
+@media (hover: hover) {
+  .bar:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bar::-webkit-scrollbar {
+    display: none;
+  }
+  .track {
+    animation: none;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+  .item {
+    margin-right: 28px;
+  }
+}
+
+/* theme chrome */
+:global([data-theme="phosphor"]) .bar {
+  background: var(--bg-deep);
+  border-bottom: var(--rule-width) solid var(--line);
+  padding-block: 4px;
+}
+:global([data-theme="phosphor"]) .track {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+:global([data-theme="phosphor"]) .item {
+  margin-right: 24px;
+}
+:global([data-theme="phosphor"]) .item::before {
+  content: "// ";
+  color: var(--line-soft);
+}

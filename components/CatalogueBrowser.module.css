@@ -1,0 +1,235 @@
+.browser {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px;
+  border: var(--rule-width) solid var(--line-soft);
+  background: var(--surface);
+}
+
+.searchWrap,
+.sortWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.controlLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  color: var(--subtle);
+  font-weight: 600;
+}
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 12px;
+  background: var(--bg-deep);
+  border: var(--rule-width) solid var(--line-soft);
+  color: var(--subtle);
+  transition: border-color 0.15s ease;
+}
+.searchBox:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.searchBox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-strong);
+}
+.searchBox input:focus {
+  outline: none;
+}
+.searchBox input::placeholder {
+  color: var(--subtle);
+}
+.searchBox button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--subtle);
+}
+.searchBox button:hover {
+  color: var(--danger);
+}
+
+.select {
+  height: 40px;
+  padding: 0 34px 0 12px;
+  appearance: none;
+  background-color: var(--bg-deep);
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 17px,
+    calc(100% - 11px) 17px;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  border: var(--rule-width) solid var(--line-soft);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  cursor: pointer;
+}
+.select:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: var(--rule-width) solid var(--line);
+  background: var(--surface-2);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+.countValue {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.filterLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--subtle);
+  width: 46px;
+  flex: none;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  padding: 5px 8px;
+  border: var(--rule-width) solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--subtle);
+  color: var(--text-strong);
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+@media (pointer: coarse) {
+  .chip {
+    padding: 10px;
+  }
+  .reset {
+    padding-block: 9px;
+  }
+}
+.reset {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 4px 0;
+}
+.reset:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.empty {
+  margin-top: 6px;
+  padding: clamp(28px, 5vw, 56px);
+  border: var(--rule-width) dashed var(--line-soft);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+.emptyHint {
+  font-size: 9px;
+  color: var(--subtle);
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 540px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 800px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1240px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}

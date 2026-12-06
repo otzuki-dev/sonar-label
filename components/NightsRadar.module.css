@@ -1,0 +1,312 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: var(--rule-width) solid var(--line);
+  background: var(--surface);
+  align-self: flex-start;
+}
+.filterBtn {
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.filterBtn:hover {
+  background: var(--surface-3);
+  color: var(--text-strong);
+}
+.filterBtn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface-2);
+  border: var(--rule-width) solid var(--line);
+  transition: border-color 0.18s ease;
+}
+.row:hover {
+  border-color: var(--line-soft);
+}
+.rowSold {
+  background: var(--surface);
+}
+
+.dateBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 78px;
+  min-height: 86px;
+  flex: none;
+  border: var(--rule-width) solid var(--line);
+  background: var(--surface-3);
+  text-align: center;
+}
+.month {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+.day {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text-strong);
+}
+.time {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--subtle);
+}
+
+.main {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.title {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--text-strong);
+  text-transform: uppercase;
+}
+.tag {
+  font-size: 7px;
+  padding: 2px 5px;
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.metaDot {
+  color: var(--line);
+}
+.lineup {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+}
+
+.capacity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+  max-width: 430px;
+}
+.capacityTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+  overflow: hidden;
+  min-width: 60px;
+}
+.capacityTrack span {
+  display: block;
+  height: 100%;
+  background: var(--subtle);
+}
+.capacityText {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: var(--rule-width) solid var(--line);
+}
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+}
+.price {
+  color: var(--subtle);
+}
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.waitlistBtn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  padding: 4px 0;
+}
+.waitlistBtn:hover {
+  text-decoration: underline;
+}
+
+.statusLow {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+}
+.statusSold {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+}
+.statusOk {
+  color: var(--accent-2-fg);
+  border-color: color-mix(in srgb, var(--accent-2) 35%, transparent);
+}
+.dateBlock.statusLow,
+.dateBlock.statusSold,
+.dateBlock.statusOk {
+  background: var(--surface-3);
+}
+.capacityTrack span.statusLow {
+  background: var(--warn);
+}
+.capacityTrack span.statusSold {
+  background: var(--danger);
+}
+.capacityTrack span.statusOk {
+  background: var(--accent-2);
+}
+
+.panel {
+  flex-basis: 100%;
+  border: var(--rule-width) solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--bg-deep);
+  padding: 12px;
+}
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.form .field {
+  flex: 1 1 220px;
+}
+.form :global(.field) input {
+  padding-block: 8px;
+}
+.formNote {
+  flex-basis: 100%;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+}
+.moreNote {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  color: var(--subtle);
+}
+
+.empty {
+  padding: 26px;
+  border: var(--rule-width) dashed var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+.empty button {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+@media (min-width: 900px) {
+  .row {
+    flex-wrap: nowrap;
+    padding: 18px 20px;
+    gap: 20px;
+  }
+  .side {
+    width: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 0;
+    border-top: 0;
+    flex: none;
+  }
+  .priceBlock {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .panel {
+    order: 5;
+  }
+}
+
+@media (max-width: 899px) {
+  .dateBlock {
+    width: 72px;
+    min-height: 80px;
+  }
+}
+
+@media (pointer: coarse) {
+  .filterBtn {
+    padding: 9px 10px;
+  }
+  .waitlistBtn {
+    padding: 10px 0;
+  }
+}

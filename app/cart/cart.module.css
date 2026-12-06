@@ -1,0 +1,27 @@
+.accent {
+  color: var(--subtle);
+  font-weight: 500;
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: var(--rule-width) solid var(--line-soft);
+  background: var(--surface);
+  padding: 10px 13px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  line-height: 1.7;
+}
+.metaLive {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.metaLive .dot {
+  background: var(--accent);
+}
