@@ -5,6 +5,8 @@ Next.js 16 · React 19 · TypeScript · CSS Modules · two complete themes.
 
 > **This is a concept project.** SONAR is not a real label. Releases, artists, events, prices and transactions are fictional; the player, ticket desk and checkout are explicitly simulated. No backend, no audio, no payments.
 
+**Live demo:** https://otzuki-dev.github.io/sonar-label/ · static export on GitHub Pages
+
 By **OTZUKI** · 2026
 
 ![SONAR — full site tour](preview/cover.webp)
@@ -53,6 +55,10 @@ The switch persists to `localStorage` + cookie and applies before first paint. C
 ## Routes
 
 `/` · `/catalogue` · `/catalogue/[slug]` · `/artists` · `/artists/[slug]` · `/nights` · `/cart` · `/checkout` · `404`
+
+## Live demo
+
+The static export is hosted at **https://otzuki-dev.github.io/sonar-label/**. Player, cart and checkout run fully in the browser; nothing is sent to a server.
 
 ## Run locally
 
