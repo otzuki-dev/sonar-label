@@ -9,6 +9,8 @@ import ThemeSwitcher from "./ThemeSwitcher";
 import ArPortal from "./ArPortal";
 import styles from "./Header.module.css";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nav = [
   { index: "01", label: "CATALOGUE", href: "/catalogue" },
   { index: "02", label: "RELEASES", href: "/#releases" },
@@ -67,7 +69,7 @@ export default function Header() {
   }
 
   const searchForm = (id: string) => (
-    <form action="/catalogue" method="get" className={styles.search} role="search" onSubmit={onSearch}>
+    <form action={`${BASE_PATH}/catalogue`} method="get" className={styles.search} role="search" onSubmit={onSearch}>
       <SearchIcon size={14} />
       <label htmlFor={id} className="sr-only">
         Search the catalogue
@@ -211,7 +213,7 @@ export default function Header() {
             <div className={styles.mobileTheme}>
               <ThemeSwitcher full />
             </div>
-            <form action="/catalogue" method="get" className={styles.mobileSearch} role="search" onSubmit={onSearch}>
+            <form action={`${BASE_PATH}/catalogue`} method="get" className={styles.mobileSearch} role="search" onSubmit={onSearch}>
               <label htmlFor="mobile-search" className={styles.mobileLabel}>
                 CATALOGUE QUERY
               </label>

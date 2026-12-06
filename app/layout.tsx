@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { cookies } from "next/headers";
-import { THEME_KEY, isTheme } from "@/lib/theme";
 import { Syne, Space_Grotesk, JetBrains_Mono, VT323, Courier_Prime, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
@@ -67,9 +65,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const cookieTheme = (await cookies()).get(THEME_KEY)?.value;
-  const theme = isTheme(cookieTheme) ? cookieTheme : "acid";
+export default function RootLayout({ children }: { children: ReactNode }) {
+  /* Static export: the persisted theme is restored by the inline script before paint. */
+  const theme = "acid";
 
   return (
     <html lang="en" data-theme={theme} className={fontVars} suppressHydrationWarning>

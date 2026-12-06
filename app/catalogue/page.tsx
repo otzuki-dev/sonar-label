@@ -1,19 +1,19 @@
-import type { Metadata } from "next";
+"use client";
+
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { CatalogueView } from "@/components/ThemeViews";
 
-export const metadata: Metadata = {
-  title: "Catalogue Dispatches",
-  description:
-    "The complete SONAR audio catalogue: vinyl, digital and cassette dispatches from KVALA, SØRN, NYXEN, VECTOR 9, HELIX LAB, PROTOCOL 404 and OMNI-CORP SOUNDSYSTEM.",
-};
-
-export default async function CataloguePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string | string[] }>;
-}) {
-  const params = await searchParams;
-  const query = typeof params.q === "string" ? params.q : "";
-
+function CatalogueContent() {
+  const params = useSearchParams();
+  const query = params.get("q") ?? "";
   return <CatalogueView query={query} />;
+}
+
+export default function CataloguePage() {
+  return (
+    <Suspense fallback={null}>
+      <CatalogueContent />
+    </Suspense>
+  );
 }

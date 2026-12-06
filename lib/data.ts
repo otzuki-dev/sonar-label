@@ -69,12 +69,14 @@ export type Night = {
   description: string;
 };
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const IMG = {
-  featured: "/images/sonar_4-1.jpg",
-  darkwave: "/images/sonar_4-2.jpg",
-  core: "/images/sonar_4-3.jpg",
-  frequencies: "/images/sonar_4-4.jpg",
-  acid: "/images/sonar_4-5.jpg",
+  featured: `${BASE_PATH}/images/sonar_4-1.jpg`,
+  darkwave: `${BASE_PATH}/images/sonar_4-2.jpg`,
+  core: `${BASE_PATH}/images/sonar_4-3.jpg`,
+  frequencies: `${BASE_PATH}/images/sonar_4-4.jpg`,
+  acid: `${BASE_PATH}/images/sonar_4-5.jpg`,
 };
 
 export const releases: Release[] = [
